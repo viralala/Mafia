@@ -1,0 +1,10 @@
+{
+  "name": "Mafia",
+  "short_name": "Mafia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a12",
+  "theme_color": "#0a0a12",
+  "description": "Play Mafia with your friends online",
+  "icons": []
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Mafia — The Party Game</title>
+  <meta name="description" content="Play Mafia with your friends online. Create a room, share the code, and enjoy the classic social deduction game." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0a0a12" />
+</head>
+<body>
+  <div id="particles"></div>
+  <div id="app">
+
+    <!-- ========== WELCOME SCREEN ========== -->
+    <div id="screen-welcome" class="screen active">
+      <div class="welcome-container">
+        <div class="logo-area">
+          <div class="logo-icon">🎭</div>
+          <h1 class="logo-text">MAFIA</h1>
+          <p class="logo-subtitle">The Social Deduction Game</p>
+        </div>
+        <div class="welcome-form glass-card">
+          <div class="input-group">
+            <label for="player-name">Your Name</label>
+            <input type="text" id="player-name" placeholder="Enter your name..." maxlength="15" autocomplete="off" />
+          </div>
+          <button id="btn-create" class="btn btn-primary">
+            <span class="btn-icon">✦</span> Create Room
+          </button>
+          <div class="divider"><span>or</span></div>
+          <div class="input-group">
+            <label for="room-code">Room Code</label>
+            <input type="text" id="room-code" placeholder="XXXXX" maxlength="5" autocomplete="off" style="text-transform:uppercase; letter-spacing:6px; text-align:center; font-size:1.3rem" />
+          </div>
+          <button id="btn-join" class="btn btn-secondary">
+            <span class="btn-icon">→</span> Join Room
+          </button>
+        </div>
+        <p class="footer-note">4–12 players • Best with 6+</p>
+      </div>
+    </div>
+
+    <!-- ========== LOBBY SCREEN ========== -->
+    <div id="screen-lobby" class="screen">
+      <div class="lobby-container">
+        <div class="lobby-header">
+          <h2>Room Lobby</h2>
+          <div class="room-code-display glass-card">
+            <span class="label">ROOM CODE</span>
+            <span id="lobby-code" class="code"></span>
+            <button id="btn-copy" class="btn-icon-small" title="Copy code">📋</button>
+          </div>
+        </div>
+        <div class="players-grid" id="lobby-players"></div>
+        <div class="lobby-footer">
+          <p id="lobby-status" class="status-text">Waiting for players...</p>
+          <button id="btn-start" class="btn btn-primary btn-large" style="display:none">
+            🎭 Start Game
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ROLE REVEAL SCREEN ========== -->
+    <div id="screen-role" class="screen">
+      <div class="role-container">
+        <p class="role-label">Your Role</p>
+        <div class="role-card" id="role-card">
+          <div class="role-emoji" id="role-emoji"></div>
+          <h2 class="role-name" id="role-name"></h2>
+          <p class="role-desc" id="role-desc"></p>
+        </div>
+        <div id="teammates-info" class="teammates-info" style="display:none">
+          <p>Your partners in crime:</p>
+          <div id="teammates-list"></div>
+        </div>
+        <p class="role-timer">Game starts in <span id="role-timer-val">8</span>s</p>
+      </div>
+    </div>
+
+    <!-- ========== NIGHT SCREEN ========== -->
+    <div id="screen-night" class="screen">
+      <div class="night-container">
+        <div class="phase-banner night-banner">
+          <span class="phase-icon">🌙</span>
+          <h2>Night Phase — Round <span id="night-round">1</span></h2>
+        </div>
+        <div id="night-content" class="night-content"></div>
+        <div class="timer-bar" id="night-timer-bar">
+          <div class="timer-fill" id="night-timer-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== DAY SCREEN ========== -->
+    <div id="screen-day" class="screen">
+      <div class="day-container">
+        <div class="phase-banner day-banner">
+          <span class="phase-icon">☀️</span>
+          <h2>Day Phase — Round <span id="day-round">1</span></h2>
+        </div>
+        <div id="day-announcement" class="announcement glass-card"></div>
+        <div class="chat-area" id="chat-area">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Discuss with the town..." maxlength="200" autocomplete="off" />
+            <button id="btn-send" class="btn btn-small">Send</button>
+          </div>
+        </div>
+        <div class="timer-bar" id="day-timer-bar">
+          <div class="timer-fill" id="day-timer-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== VOTING SCREEN ========== -->
+    <div id="screen-voting" class="screen">
+      <div class="voting-container">
+        <div class="phase-banner vote-banner">
+          <span class="phase-icon">🗳️</span>
+          <h2>Town Vote</h2>
+          <p class="vote-subtitle">Who do you think is Mafia?</p>
+        </div>
+        <div id="vote-status" class="vote-status"></div>
+        <div class="vote-grid" id="vote-targets"></div>
+        <div class="timer-bar" id="vote-timer-bar">
+          <div class="timer-fill" id="vote-timer-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== VOTE RESULT SCREEN ========== -->
+    <div id="screen-vote-result" class="screen">
+      <div class="result-container">
+        <div id="vote-result-content"></div>
+      </div>
+    </div>
+
+    <!-- ========== GAME OVER SCREEN ========== -->
+    <div id="screen-gameover" class="screen">
+      <div class="gameover-container">
+        <div class="gameover-banner" id="gameover-banner">
+          <div class="gameover-emoji" id="gameover-emoji"></div>
+          <h2 id="gameover-title"></h2>
+          <p id="gameover-subtitle"></p>
+        </div>
+        <div class="roles-reveal" id="roles-reveal"></div>
+        <button id="btn-newgame" class="btn btn-primary btn-large">🏠 Back to Home</button>
+      </div>
+    </div>
+
+    <!-- ========== TOAST ========== -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
